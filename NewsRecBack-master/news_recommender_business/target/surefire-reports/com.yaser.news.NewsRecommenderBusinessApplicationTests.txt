@@ -1,0 +1,8 @@
+-------------------------------------------------------------------------------
+Test set: com.yaser.news.NewsRecommenderBusinessApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 25.182 s <<< FAILURE! - in com.yaser.news.NewsRecommenderBusinessApplicationTests
+testHotValue  Time elapsed: 0.028 s  <<< ERROR!
+java.util.NoSuchElementException: No value present
+	at com.yaser.news.NewsRecommenderBusinessApplicationTests.testHotValue(NewsRecommenderBusinessApplicationTests.java:98)
+

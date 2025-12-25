@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 1. Spring Boot父工程（核心：继承Spring Boot的默认配置） -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.7.18</version> <!-- 稳定版，适配Java 11 -->
+        <relativePath/> <!-- 从Maven仓库下载，不找本地路径 -->
+    </parent>
+
+    <!-- 2. 项目基本信息（保留你原有内容） -->
+    <groupId>com.yaser</groupId>
+    <artifactId>NewsRecommender</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>NewsRecommender</name>
+    <description>新闻推荐系统Spring Boot后端</description>
+
+    <!-- 3. 核心配置（保留Java 11编译版本） -->
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!-- 4. Spring Boot起步依赖（按需添加，适配新闻推荐项目） -->
+    <dependencies>
+        <!-- Web依赖：实现HTTP接口、RESTful API -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- MongoDB依赖：对接MongoDB数据库（爬虫/推荐数据存储） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-mongodb</artifactId>
+        </dependency>
+
+        <!-- Redis依赖：对接Redis缓存（推荐结果缓存、用户行为缓存） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+
+        <!-- 测试依赖（可选，开发阶段用） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- 5. Spring Boot Maven插件（关键：支持mvn spring-boot:run启动） -->
+    <build>
+        <plugins>
+
+<!-- 新增Lombok插件 -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.11.0</version> <!-- 升级编译插件版本 -->
+            <configuration>
+                <source>17</source>
+                <target>17</target>
+
+                <annotationProcessorPaths>
+                    <path>
+                        <groupId>org.projectlombok</groupId>
+                        <artifactId>lombok</artifactId>
+                        <version>1.18.30</version>
+                    </path>
+                </annotationProcessorPaths>
+            </configuration>
+        </plugin>
+
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>2.7.18</version> <!-- 和父工程版本一致 -->
+                <configuration>
+                       <mainClass>    com.yaser.NewsRecommenderApplication</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
